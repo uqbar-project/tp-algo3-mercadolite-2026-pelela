@@ -1,0 +1,25 @@
+import { Producto } from '../domain/producto'
+import { CriterioOrdenamientoProductos, productoRepository, todasLasCategorias } from '../repository/producto-repository'
+
+export class Home {
+  categorias: string[] = [todasLasCategorias]
+  categoria: string = todasLasCategorias
+
+  ordenamiento: CriterioOrdenamientoProductos = 'precio'
+
+  productos: Producto[] = []
+
+  get cantidadProductos(): string {
+    const cantidadProductos = this.productos.length
+    return (cantidadProductos === 1) ? '1 producto' : `${cantidadProductos} productos`
+  }
+
+  async initialize() {
+    this.categorias = [todasLasCategorias, ...await productoRepository.getCategorias()]
+    await this.filtrarProductos()
+  }
+
+  async filtrarProductos() {
+    this.productos = await productoRepository.getProductos({ categoria: this.categoria, ordenamiento: this.ordenamiento })
+  }
+}

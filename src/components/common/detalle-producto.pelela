@@ -1,0 +1,58 @@
+<pelela view-model="DetalleProducto">
+  <div class="panel">
+    <div class="subpanel">
+      <img class="image" bind-src="imagen">
+      <div class="container-fotos">
+        <img if="producto" for-each="image of imagenes" bind-src="image" class="miniatura" click="seleccionarImagen">
+      </div>
+    </div>
+    <div class="subpanel">
+      <span bind-content="producto.categoria" class="categoria"></span>
+      <h1 bind-content="producto.nombre" class="title"></h1>
+      <span class="calificaciones">
+        <calificacion prop-calificacion="producto.promedioValoraciones"></calificacion> - 
+        <span bind-content="producto.cantidadValoraciones"></span> reseñas
+      </span>
+      <div class="container-price">
+        <span class="price" bind-content="precioFormateado"></span>
+        <span class="discount" if="descuento" bind-content="descuento"></span>
+        <span class="normal-price" if="descuento" bind-content="precioNormal"></span>
+      </div>
+      <div class="descripcion">
+        <div class="data">
+          <span bind-content="sku"></span>
+          <span bind-content="disponibilidad"></span>
+          <span bind-content="devoluciones"></span>
+        </div>
+        <p class="stock" bind-content="stockDisponible"></p>
+        <p class="descripcion-producto" bind-content="descripcionProducto"></p>
+      </div>
+      <div class="cantidad">
+        <span class="label-cantidad">Cantidad</span>
+        <div class="cantidad-control">
+          <button class="cantidad" click="bajarCantidad">-</button>
+          <span class="valor-cantidad" bind-content="cantidad"></span>
+          <button class="cantidad" click="subirCantidad">+</button>
+        </div>
+        <span class="minimo" bind-content="pedidoMinimo"></span>
+      </div>
+      <button class="primary hacer-pedido">Hacer pedido</button>
+    </div>
+  </div>
+  <div class="resenias">
+    <hr/>
+    <h2>Reseñas</h2>
+    <div class="resenias-content">
+      <div class="resenias-resumen">
+        <span class="tituloValoraciones" bind-content="promedioValoraciones"></span>
+        <calificacion prop-calificacion="producto.promedioValoraciones" const-mostrar-calificacion="false"></calificacion>
+        <span class="cantidad-resenias"><span bind-content="producto.cantidadValoraciones"></span> reseñas</span>
+      </div>
+      <div class="container-resenias">
+        <div for-each="resenia of resenias">
+          <resenia-detalle prop-resenia="resenia"></resenia-detalle>
+        </div>
+      </div>
+    </div>
+  </div>
+</pelela>

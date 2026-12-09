@@ -1,0 +1,3 @@
+<component view-model="Iniciales">
+  <span class="circulo" bind-content="iniciales"></span>
+</component>

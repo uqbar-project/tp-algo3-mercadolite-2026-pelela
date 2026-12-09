@@ -1,0 +1,9 @@
+.star {
+  color: var(--accent-color);
+}
+
+.calificacion {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: bold;
+}

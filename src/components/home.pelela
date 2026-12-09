@@ -1,0 +1,20 @@
+<pelela view-model="Home">
+  <div class="container">
+    <div class="search">
+      <select class="form-control" bind-value="categoria" placeholder="Seleccionar categoría" click="filtrarProductos">
+        <option for-each="categoria of categorias" bind-content="categoria"></option>
+      </select>
+      <select class="form-control sort" bind-value="ordenamiento" placeholder="Seleccionar ordenamiento" click="filtrarProductos">
+        <option value="precio">Ordenar por: precio</option>
+        <option value="nombre">Ordenar por: nombre</option>
+      </select>
+      <div class="productos">
+        <span bind-content="cantidadProductos"></span>
+      </div>
+    </div>
+    <div class="result">
+      <div for-each="producto of productos" class="producto">
+        <producto-card prop-producto="producto"></producto-card>
+    </div>
+  </div>
+</pelela>
