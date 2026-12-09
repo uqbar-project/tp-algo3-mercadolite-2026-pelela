@@ -1,0 +1,9 @@
+.circulo {
+  color: var(--primary-color);
+  padding: 0.7rem;
+  border-radius: 50%;
+  background-color: var(--bg-color-badge);
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+

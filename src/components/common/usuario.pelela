@@ -1,0 +1,6 @@
+<pelela view-model="Usuario">
+  <div class="container">
+    <iniciales prop-valor="usuario"></iniciales>
+    <span class="usuario" bind-content="usuario"></span>
+  </div>
+</pelela>

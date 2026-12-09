@@ -1,0 +1,98 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.5.5/schema.json",
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "preset": "recommended",
+      "suspicious": {
+        "noExplicitAny": "error",
+        "noConsole": "off",
+        "noEmptyBlockStatements": "off",
+        "useIsArray": "error",
+        "noPrototypeBuiltins": "error",
+        "noUnusedExpressions": "error",
+        "noDuplicateDependencies": "error",
+        "noEqualsToNull": "error",
+        "noDeprecatedImports": "error",
+        "noEmptySource": "error",
+        "noForIn": "error",
+        "noShadow": "error",
+        "noUnknownAttribute": "error",
+        "noUnnecessaryConditions": "warn"
+      },
+      "style": {
+        "noNonNullAssertion": "off",
+        "noNamespace": "off",
+        "noNegationElse": "warn",
+        "useTemplate": "warn",
+        "useConst": "error",
+        "useNamingConvention": {
+          "level": "error",
+          "options": {
+            "strictCase": false
+          }
+        },
+        "noContinue": "error",
+        "useConsistentArrowReturn": "error"
+      },
+      "correctness": {
+        "noUnusedVariables": "warn",
+        "noConstantCondition": "warn",
+        "noSwitchDeclarations": "off",
+        "noInnerDeclarations": "off",
+        "useYield": "off",
+        "noUnresolvedImports": "off"
+      },
+      "complexity": {
+        "noExcessiveCognitiveComplexity": "warn",
+        "useMaxParams": {
+          "level": "warn",
+          "options": {
+            "max": 3
+          }
+        },
+        "useArrayFind": "error",
+        "noUselessUndefined": "off",
+        "noUselessCatchBinding": "warn"
+      },
+      "performance": {
+        "noAccumulatingSpread": "warn"
+      },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error"
+      }
+    }
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "space",
+    "indentWidth": 2,
+    "lineWidth": 100
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "semicolons": "asNeeded",
+      "trailingCommas": "all",
+      "bracketSpacing": true
+    }
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": ["**/*.js", "**/*.ts", "**/*.jsx", "**/*.tsx", "**/*.json", "**/*.jsonc"]
+  },
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true,
+    "defaultBranch": "main"
+  },
+  "assist": {
+    "actions": {
+      "source": {
+        "organizeImports": "on"
+      }
+    }
+  }
+}
