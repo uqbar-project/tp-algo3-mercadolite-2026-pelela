@@ -12,6 +12,8 @@ export class Calificacion {
   }
 
   get calificacionFormateada(): string {
-    return this.calificacion !== undefined ? formatearNumero(this.calificacion) : 'Sin calificaciones'
+    return this.calificacion === undefined
+      ? 'Sin calificaciones'
+      : formatearNumero(this.calificacion)
   }
 }

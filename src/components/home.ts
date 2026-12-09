@@ -1,5 +1,9 @@
-import { Producto } from '../domain/producto'
-import { CriterioOrdenamientoProductos, productoRepository, todasLasCategorias } from '../repository/producto-repository'
+import type { Producto } from '../domain/producto'
+import {
+  type CriterioOrdenamientoProductos,
+  productoRepository,
+  todasLasCategorias,
+} from '../repository/producto-repository'
 
 export class Home {
   categorias: string[] = [todasLasCategorias]
@@ -11,15 +15,18 @@ export class Home {
 
   get cantidadProductos(): string {
     const cantidadProductos = this.productos.length
-    return (cantidadProductos === 1) ? '1 producto' : `${cantidadProductos} productos`
+    return cantidadProductos === 1 ? '1 producto' : `${cantidadProductos} productos`
   }
 
   async initialize() {
-    this.categorias = [todasLasCategorias, ...await productoRepository.getCategorias()]
+    this.categorias = [todasLasCategorias, ...(await productoRepository.getCategorias())]
     await this.filtrarProductos()
   }
 
   async filtrarProductos() {
-    this.productos = await productoRepository.getProductos({ categoria: this.categoria, ordenamiento: this.ordenamiento })
+    this.productos = await productoRepository.getProductos({
+      categoria: this.categoria,
+      ordenamiento: this.ordenamiento,
+    })
   }
 }
