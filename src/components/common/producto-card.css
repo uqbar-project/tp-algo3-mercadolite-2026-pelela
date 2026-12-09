@@ -1,46 +1,37 @@
-.image-container {
+.producto-card-imagen-contenedor {
   position: relative;
   width: 100%;
   height: 200px;
   overflow: hidden;
 }
 
-.image {
+.producto-card-imagen {
   width: 100%;
   height: 200px;
   object-fit: cover;
   padding: 0;
 }
 
-.categoria {
-  font-size: 0.8rem;
-  color: var(--primary-color);
-  font-weight: bold;
-  margin-bottom: 0.5rem;
-  background-color: var(--form-bg-color);
-  padding: 0.2rem 0.5rem;
-  border-radius: var(--radius-sm);
+.producto-card-categoria {
   position: absolute;
   top: 10px;
   left: 10px;
 }
 
-.card {
+.producto-card-contenido {
   padding: 1rem;
 }
 
-.card:hover {
-  background-color: var(--card-hover-bg);
+.producto-card-contenido:hover {
+  background-color: var(--bg-color-alt);
   cursor: pointer;
 }
 
-.price {
-  color: var(--accent-color);
-  font-weight: bold;
+.producto-card-precio {
   font-size: 1.2rem;
 }
 
-.available {
+.producto-card-disponibles {
   color: var(--text-muted);
   font-size: 0.8rem;
 }

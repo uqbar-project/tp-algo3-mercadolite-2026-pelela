@@ -1,8 +1,8 @@
-.container {
+.usuario-contenedor {
   margin: 1rem 0;
 }
 
-.usuario {
+.usuario-nombre {
   font-weight: bold;
   font-size: 0.9rem;
   margin-left: 0.5rem;

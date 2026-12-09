@@ -1,4 +1,4 @@
 <pelela view-model="Calificacion">
-  <span for-each="estrella of estrellas" class="star" bind-content="estrella"></span>
-  <span if="mostrarCalificacion" bind-content="calificacionFormateada" class="calificacion"></span>
+  <span for-each="estrella of estrellas" class="calificacion-estrella" bind-content="estrella"></span>
+  <span if="mostrarCalificacion" bind-content="calificacionFormateada" class="calificacion-valor"></span>
 </pelela>

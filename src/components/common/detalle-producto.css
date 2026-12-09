@@ -1,15 +1,4 @@
-:root {
-  --border-color: #e2e8f0;
-}
-
-
-#app,
-pelela {
-  width: 100%;
-  display: block;
-}
-
-.panel {
+.detalle-producto-contenedor {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 2.5rem;
@@ -22,14 +11,14 @@ pelela {
   background-color: var(--bg-color);
 }
 
-.subpanel {
+.detalle-producto-columna {
   display: flex;
   flex-direction: column;
   align-items: start;
   min-width: 0;
 }
 
-.image {
+.detalle-producto-imagen {
   width: 100%;
   height: auto;
   aspect-ratio: 1 / 1;
@@ -41,7 +30,7 @@ pelela {
   margin-bottom: 1rem;
 }
 
-.container-fotos {
+.detalle-producto-fotos {
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: 1fr;
@@ -49,7 +38,7 @@ pelela {
   width: 100%;
 }
 
-.miniatura {
+.detalle-producto-miniatura {
   width: 100%;
   aspect-ratio: 1 / 1;
   height: auto;
@@ -61,81 +50,73 @@ pelela {
   padding: 0.5rem;
 }
 
-.miniatura:hover {
+.detalle-producto-miniatura:hover {
   cursor: pointer;
   border-color: var(--primary-color);
 }
 
-.categoria {
-  font-size: 0.8rem;
-  color: var(--primary-color);
-  font-weight: bold;
+.detalle-producto-categoria {
   margin-bottom: 0.5rem;
-  background-color: var(--bg-color-badge);
-  padding: 0.2rem 0.5rem;
-  border-radius: var(--radius-xl);
 }
 
-.title {
+.detalle-producto-titulo {
   font-size: 1.5rem;
   font-weight: bold;
   margin-bottom: 1rem;
 }
 
-.calificaciones {
+.detalle-producto-calificaciones {
   font-size: 0.8rem;
 }
 
-.container-price {
+.detalle-producto-precio-contenedor {
   display: flex;
   flex-direction: row;
   align-items: center;
   padding: 1rem 0;
 }
 
-.price {
-  color: var(--accent-color);
+.detalle-producto-precio {
   font-size: 1.7rem;
-  font-weight: bold;
 }
 
-.discount {
-  background-color: #fef3c7;
-  color: #b45309;
+.detalle-producto-descuento {
+  background-color: var(--color-descuento-fondo);
+  color: var(--color-descuento-texto);
   font-weight: bold;
   font-size: 0.8rem;
   padding: 0.2rem;
   margin: 0 0.5rem;
 }
 
-.normal-price {
+.detalle-producto-precio-normal {
   text-decoration: line-through;
-  color: var(--text-light-color);
+  color: var(--text-muted);
   font-size: 0.9rem;
 }
 
-.descripcion {
+.detalle-producto-descripcion {
   font-size: 0.8rem;
   color: var(--text-muted);
   margin: 0.5rem 0;
 }
 
-.data {
+.detalle-producto-datos {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-.stock {
+.detalle-producto-stock {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  color: #16a34a;
+  color: var(--color-exito);
   font-size: 0.875rem;
   font-weight: 600;
 }
 
-.stock::before {
+.detalle-producto-stock::before {
   content: '';
   width: 8px;
   height: 8px;
@@ -144,28 +125,28 @@ pelela {
   flex-shrink: 0;
 }
 
-.descripcion-producto {
+.detalle-producto-descripcion-texto {
   margin: 0.5rem 0;
   line-height: 1.5rem;
   font-size: 0.9rem;
 }
 
-.cantidad {
+.detalle-producto-cantidad {
   display: flex;
   flex-direction: column;
 }
 
-.label-cantidad {
+.detalle-producto-cantidad-etiqueta {
   color: var(--text-muted);
   font-size: 0.8rem;
   font-weight: bold;
 }
 
-.cantidad-control {
+.detalle-producto-cantidad-control {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  background-color: #ffffff;
+  background-color: var(--form-bg-color);
   border: 1.5px solid var(--border-color);
   border-radius: 12px;
   padding: 0.25rem 0.5rem;
@@ -174,16 +155,8 @@ pelela {
   margin: 0.5rem 0;
 }
 
-.ingresar-cantidad {
-  display: flex;
-  flex-direction: row;
-  height: 2.5rem;
-  border: 1px solid;
-  margin: 0.5rem 0;
-}
-
-button.cantidad {
-background: transparent;
+.detalle-producto-boton-cantidad {
+  background: transparent;
   border: none;
   color: var(--primary-color);
   font-size: 1.25rem;
@@ -196,30 +169,26 @@ background: transparent;
   border-radius: 8px;
 }
 
-.valor-cantidad {
-  color: #0f172a;
+.detalle-producto-cantidad-valor {
+  color: var(--color-texto-fuerte);
   font-size: 0.95rem;
   font-weight: 600;
   min-width: 2.5rem;
   text-align: center;
 }
 
-.minimo {
+.detalle-producto-minimo {
   font-size: 0.8rem;
   color: var(--text-soft);
 }
 
-.hacer-pedido {
+.detalle-producto-boton-pedido {
   font-size: 0.9rem;
   margin: 1rem 0;
   margin-top: auto;
 }
 
-hr {
-  border: 1px solid var(--border-color);
-}
-
-.resenias {
+.detalle-producto-resenias {
   display: flex;
   flex-direction: column;
   max-width: 1080px;
@@ -229,39 +198,39 @@ hr {
   margin: 0 auto;
 }
 
-.resenias-content {
+.detalle-producto-resenias-contenido {
   display: grid;
   grid-template-columns: 1fr 3fr;
   gap: 2rem;
 }
 
-.resenias-resumen {
+.detalle-producto-resenias-resumen {
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 1rem;
   gap: 0.6rem;
-  background-color: var(--card-bg);
 }
 
-.tituloValoraciones {
+.detalle-producto-promedio {
   font-size: 3rem;
-  font-weight: 900;  
+  font-weight: 900;
 }
 
-.resenias hr {
+.detalle-producto-resenias hr {
   min-width: 100%;
   margin: 0.5rem 0;
   box-sizing: border-box;
+  border: 1px solid var(--border-color);
 }
 
-.container-resenias {
+.detalle-producto-resenias-lista {
   display: grid;
   grid-template-rows: auto;
   gap: 1.5rem;
 }
 
-.cantidad-resenias {
+.detalle-producto-resenias-cantidad {
   font-size: 0.9rem;
   color: var(--text-muted);
 }
