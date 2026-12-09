@@ -1,6 +1,6 @@
 <pelela view-model="Login">
   <div class="login-formulario">
-    <div class="logo">M</div>
+    <logo></logo>
     <div class="login-titulo">Bienvenido a<br/> MercadoLite</div>
     <span class="login-subtitulo">Ingresá tu nombre para empezar a comprar.</span>
     <div class="login-campo">
