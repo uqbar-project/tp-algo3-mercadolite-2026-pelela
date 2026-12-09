@@ -1,1 +1,0 @@
-import{B as o,L as t,H as e,D as a}from"./login-sBGWmulp.js";const p=[{path:"/",component:o},{path:"/login",component:t},{path:"/home",component:e},{path:"/detalle-producto/:id",component:a}];export{p as routes};
