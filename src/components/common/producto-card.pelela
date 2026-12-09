@@ -1,12 +1,12 @@
 <component view-model="ProductoCard">
-  <div class="image-container">
-    <img class="image" bind-src="producto.imagen">
-    <span bind-content="producto.categoria" class="categoria"></span>
+  <div class="producto-card-imagen-contenedor">
+    <img class="producto-card-imagen" bind-src="imagen">
+    <span bind-content="producto.categoria" class="producto-card-categoria categoria-etiqueta"></span>
   </div>
-  <div class="card" click="verDetalle">
-    <h4 bind-content="producto.nombre"></h4>
-    <p class="price" bind-content="precioFormateado"></p>
+  <div class="producto-card-contenido" click="verDetalle">
+    <h4 class="producto-card-nombre" bind-content="producto.nombre"></h4>
+    <p class="producto-card-precio precio-destacado" bind-content="precioFormateado"></p>
     <calificacion prop-calificacion="producto.promedioValoraciones"></calificacion>
-    <p class="available" bind-content="disponibles"></p>
+    <p class="producto-card-disponibles" bind-content="disponibles"></p>
   </div>
 </component>

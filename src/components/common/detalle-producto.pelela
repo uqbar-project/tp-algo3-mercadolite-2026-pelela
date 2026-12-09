@@ -1,54 +1,54 @@
 <pelela view-model="DetalleProducto">
-  <div class="panel">
-    <div class="subpanel">
-      <img class="image" bind-src="imagen">
-      <div class="container-fotos">
-        <img if="producto" for-each="image of imagenes" bind-src="image" class="miniatura" click="seleccionarImagen">
+  <div class="detalle-producto-contenedor">
+    <div class="detalle-producto-columna">
+      <img class="detalle-producto-imagen" bind-src="imagen">
+      <div class="detalle-producto-fotos">
+        <img if="producto" for-each="image of imagenes" bind-src="image" class="detalle-producto-miniatura" click="seleccionarImagen">
       </div>
     </div>
-    <div class="subpanel">
-      <span bind-content="producto.categoria" class="categoria"></span>
-      <h1 bind-content="producto.nombre" class="title"></h1>
-      <span class="calificaciones">
+    <div class="detalle-producto-columna">
+      <span bind-content="producto.categoria" class="detalle-producto-categoria categoria-etiqueta"></span>
+      <h1 bind-content="producto.nombre" class="detalle-producto-titulo"></h1>
+      <span class="detalle-producto-calificaciones">
         <calificacion prop-calificacion="producto.promedioValoraciones"></calificacion> - 
         <span bind-content="producto.cantidadValoraciones"></span> reseñas
       </span>
-      <div class="container-price">
-        <span class="price" bind-content="precioFormateado"></span>
-        <span class="discount" if="descuento" bind-content="descuento"></span>
-        <span class="normal-price" if="descuento" bind-content="precioNormal"></span>
+      <div class="detalle-producto-precio-contenedor">
+        <span class="detalle-producto-precio precio-destacado" bind-content="precioFormateado"></span>
+        <span class="detalle-producto-descuento" if="descuento" bind-content="descuento"></span>
+        <span class="detalle-producto-precio-normal" if="descuento" bind-content="precioNormal"></span>
       </div>
-      <div class="descripcion">
-        <div class="data">
+      <div class="detalle-producto-descripcion">
+        <div class="detalle-producto-datos">
           <span bind-content="sku"></span>
           <span bind-content="disponibilidad"></span>
           <span bind-content="devoluciones"></span>
         </div>
-        <p class="stock" bind-content="stockDisponible"></p>
-        <p class="descripcion-producto" bind-content="descripcionProducto"></p>
+        <p class="detalle-producto-stock" bind-content="stockDisponible"></p>
+        <p class="detalle-producto-descripcion-texto" bind-content="descripcionProducto"></p>
       </div>
-      <div class="cantidad">
-        <span class="label-cantidad">Cantidad</span>
-        <div class="cantidad-control">
-          <button class="cantidad" click="bajarCantidad">-</button>
-          <span class="valor-cantidad" bind-content="cantidad"></span>
-          <button class="cantidad" click="subirCantidad">+</button>
+      <div class="detalle-producto-cantidad">
+        <span class="detalle-producto-cantidad-etiqueta">Cantidad</span>
+        <div class="detalle-producto-cantidad-control">
+          <button class="detalle-producto-boton-cantidad" click="bajarCantidad">-</button>
+          <span class="detalle-producto-cantidad-valor" bind-content="cantidad"></span>
+          <button class="detalle-producto-boton-cantidad" click="subirCantidad">+</button>
         </div>
-        <span class="minimo" bind-content="pedidoMinimo"></span>
+        <span class="detalle-producto-minimo" bind-content="pedidoMinimo"></span>
       </div>
-      <button class="primary hacer-pedido">Hacer pedido</button>
+      <button class="detalle-producto-boton-pedido">Hacer pedido</button>
     </div>
   </div>
-  <div class="resenias">
+  <div class="detalle-producto-resenias">
     <hr/>
     <h2>Reseñas</h2>
-    <div class="resenias-content">
-      <div class="resenias-resumen">
-        <span class="tituloValoraciones" bind-content="promedioValoraciones"></span>
+    <div class="detalle-producto-resenias-contenido">
+      <div class="detalle-producto-resenias-resumen superficie-tarjeta">
+        <span class="detalle-producto-promedio" bind-content="promedioValoraciones"></span>
         <calificacion prop-calificacion="producto.promedioValoraciones" const-mostrar-calificacion="false"></calificacion>
-        <span class="cantidad-resenias"><span bind-content="producto.cantidadValoraciones"></span> reseñas</span>
+        <span class="detalle-producto-resenias-cantidad"><span bind-content="producto.cantidadValoraciones"></span> reseñas</span>
       </div>
-      <div class="container-resenias">
+      <div class="detalle-producto-resenias-lista">
         <div for-each="resenia of resenias">
           <resenia-detalle prop-resenia="resenia"></resenia-detalle>
         </div>

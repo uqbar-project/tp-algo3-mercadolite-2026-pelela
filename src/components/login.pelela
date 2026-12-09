@@ -1,10 +1,10 @@
 <pelela view-model="Login">
-  <div class="login-form">
+  <div class="login-formulario">
     <div class="logo">M</div>
-    <div class="title">Bienvenido a<br/> MercadoLite</div>
-    <span class="subtitle">Ingresá tu nombre para empezar a comprar.</span>
-    <div class="login">
-      <span class="label">Decinos tu nombre</span>
+    <div class="login-titulo">Bienvenido a<br/> MercadoLite</div>
+    <span class="login-subtitulo">Ingresá tu nombre para empezar a comprar.</span>
+    <div class="login-campo">
+      <span class="login-etiqueta">Decinos tu nombre</span>
       <input type="text" placeholder="Ej. Julieta Fernández" bind-value="usuario" />
       <button type="submit" click="ingresar">Ingresar</button>
     </div>

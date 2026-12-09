@@ -1,10 +1,10 @@
 <component view-model="ReseniaDetalle">
-  <div class="main">
-    <div class="linea">
+  <div class="resenia-detalle-tarjeta">
+    <div class="resenia-detalle-cabecera">
       <usuario prop-usuario="resenia.usuario"></usuario>
-      <span bind-content="fecha" class="fecha"></span>
+      <span bind-content="fecha" class="resenia-detalle-fecha"></span>
     </div>
     <calificacion prop-calificacion="resenia.calificacion" const-mostrar-calificacion="false"></calificacion>
-    <span bind-content="resenia.comentario" class="comentario"></span>
+    <span bind-content="resenia.comentario" class="resenia-detalle-comentario"></span>
   </div>
 </component>
