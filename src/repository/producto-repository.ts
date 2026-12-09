@@ -10,7 +10,7 @@ const nombresInventados = [
   'Zaira Lumer',
   'Breno Salvat',
   'Uma Delmar',
-  'Ciro Navelle'
+  'Ciro Navelle',
 ]
 
 const comentariosInventados = [
@@ -23,18 +23,19 @@ const comentariosInventados = [
   'Excelente experiencia, muy recomendable.',
   'Tal cual la descripción, todo perfecto.',
   'Funciona muy bien y es fácil de usar.',
-  'Buena compra, llegó rápido.'
+  'Buena compra, llegó rápido.',
 ]
 
 function conValoracionesAleatorias(producto: Producto, cantidad: number): Producto {
   producto.valoraciones = Array.from(
     { length: cantidad },
-    () => new Valoracion(
-      new Date(),
-      comentariosInventados[Math.floor(Math.random() * comentariosInventados.length)],
-      Math.floor(Math.random() * 5) + 1,
-      nombresInventados[Math.floor(Math.random() * nombresInventados.length)]
-    )
+    () =>
+      new Valoracion(
+        new Date(),
+        comentariosInventados[Math.floor(Math.random() * comentariosInventados.length)],
+        Math.floor(Math.random() * 5) + 1,
+        nombresInventados[Math.floor(Math.random() * nombresInventados.length)],
+      ),
   )
   return producto
 }
@@ -43,14 +44,14 @@ export type CriterioOrdenamientoProductos = 'precio' | 'nombre'
 
 export type BusquedaProductos = {
   categoria: string
-  ordenamiento?: CriterioOrdenamientoProductos,
+  ordenamiento?: CriterioOrdenamientoProductos
 }
 
 export const todasLasCategorias = 'Todas'
 
 class ProductoRepository {
   private productos: Producto[] = []
-  
+
   constructor() {
     this.productos = [
       conValoracionesAleatorias(
@@ -64,15 +65,15 @@ class ProductoRepository {
             '/images/smartphone.jpg',
             '/images/smartphone-2.jpg',
             '/images/smartphone-3.jpg',
-            '/images/smartphone-4.jpg'
+            '/images/smartphone-4.jpg',
           ],
           10,
           'ELE-SMA-001',
           0,
           true,
-          1
+          1,
         ),
-        3
+        3,
       ),
       conValoracionesAleatorias(
         new Producto(
@@ -85,15 +86,15 @@ class ProductoRepository {
             '/images/camiseta.jpg',
             '/images/camiseta-2.jpg',
             '/images/camiseta-3.jpg',
-            '/images/camiseta-4.jpg'
+            '/images/camiseta-4.jpg',
           ],
           0,
           'ROP-CAM-002',
           1,
           true,
-          5
+          5,
         ),
-        2
+        2,
       ),
       conValoracionesAleatorias(
         new Producto(
@@ -107,9 +108,9 @@ class ProductoRepository {
           'HOG-SOF-003',
           2,
           false,
-          1
+          1,
         ),
-        0
+        0,
       ),
       conValoracionesAleatorias(
         new Producto(
@@ -122,15 +123,12 @@ class ProductoRepository {
             '/images/bicicleta.jpg',
             '/images/bicicleta-2.jpg',
             '/images/bicicleta-3.jpg',
-            '/images/bicicleta-4.jpg'
+            '/images/bicicleta-4.jpg',
           ],
           0,
           'DEP-BIC-004',
-          0,
-          true,
-          1
         ),
-        4
+        4,
       ),
       conValoracionesAleatorias(
         new Producto(
@@ -143,15 +141,13 @@ class ProductoRepository {
             '/images/auriculares-1.jpg',
             '/images/auriculares-2.jpg',
             '/images/auriculares-3.jpg',
-            '/images/auriculares-4.jpg'
+            '/images/auriculares-4.jpg',
           ],
           20,
           'ELE-AUR-005',
           1,
-          true,
-          1
         ),
-        3
+        3,
       ),
       conValoracionesAleatorias(
         new Producto(
@@ -163,11 +159,8 @@ class ProductoRepository {
           ['/images/buzo-1.jpg', '/images/buzo-2.jpg', '/images/buzo-3.jpg', '/images/buzo-4.jpg'],
           0,
           'ROP-BUZ-006',
-          0,
-          true,
-          1
         ),
-        2
+        2,
       ),
       conValoracionesAleatorias(
         new Producto(
@@ -176,39 +169,46 @@ class ProductoRepository {
           'Hogar',
           18,
           'Lámpara LED regulable con brazo articulado',
-          ['/images/lampara-1.jpg', '/images/lampara-2.jpg', '/images/lampara-3.jpg', '/images/lampara-4.jpg'],
+          [
+            '/images/lampara-1.jpg',
+            '/images/lampara-2.jpg',
+            '/images/lampara-3.jpg',
+            '/images/lampara-4.jpg',
+          ],
           10,
           'HOG-LAM-007',
           1,
           false,
-          1
+          1,
         ),
-        4
-      )
+        4,
+      ),
     ]
   }
 
   async getProductos({ categoria, ordenamiento }: BusquedaProductos): Promise<Producto[]> {
-    return this.productos.filter(producto => categoria === 'Todas' || producto.categoria === categoria).sort((a, b) => {
-      if (ordenamiento === 'precio') {
-        return a.precio - b.precio
-      } else if (ordenamiento === 'nombre') {
-        return a.nombre.localeCompare(b.nombre)
-      }
-      return 0
-    })
+    return this.productos
+      .filter((producto) => categoria === 'Todas' || producto.categoria === categoria)
+      .sort((a, b) => {
+        if (ordenamiento === 'precio') {
+          return a.precio - b.precio
+        } else if (ordenamiento === 'nombre') {
+          return a.nombre.localeCompare(b.nombre)
+        }
+        return 0
+      })
   }
 
   async getProducto(id: number): Promise<Producto> {
-    const producto = this.productos.find(producto => producto.id === id)
-    if (!producto) {
+    const productoEncontrado = this.productos.find((producto) => producto.id === id)
+    if (!productoEncontrado) {
       throw new Error(`Producto con id ${id} no encontrado`)
     }
-    return producto
+    return productoEncontrado
   }
 
   async getCategorias(): Promise<string[]> {
-    return [...new Set(this.productos.map(producto => producto.categoria))]
+    return [...new Set(this.productos.map((producto) => producto.categoria))]
   }
 }
 

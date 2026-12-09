@@ -1,8 +1,8 @@
 import type { RouteDefinition } from 'pelelajs'
 import { Base } from './src/components/base'
-import { Login } from './src/components/login'
-import { Home } from './src/components/home'
 import { DetalleProducto } from './src/components/common/detalle-producto'
+import { Home } from './src/components/home'
+import { Login } from './src/components/login'
 
 export const routes: RouteDefinition[] = [
   { path: '/', component: Base },

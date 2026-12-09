@@ -1,12 +1,12 @@
 import { router } from 'pelelajs'
-import { Producto } from '../../domain/producto'
+import type { Producto } from '../../domain/producto'
 import { formatearDinero } from '../helpers'
 
 export class ProductoCard {
   producto!: Producto
 
   get disponibles(): string {
-    const disponibles = this.producto.stock ?? 0
+    const disponibles = this.producto.stock
     return disponibles < 15 ? `¡Últimas ${disponibles} unidades!` : `${disponibles} disponibles`
   }
 

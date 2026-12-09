@@ -4,6 +4,7 @@ export class Producto {
   id: number
   valoraciones: Valoracion[] = []
 
+  // biome-ignore lint/complexity/useMaxParams: El constructor conserva los atributos del producto en el dominio.
   constructor(
     public nombre: string,
     public precio: number,
@@ -15,7 +16,7 @@ export class Producto {
     public sku: string = '',
     public semanasDisponibilidad: number = 0,
     public tieneDevolucion: boolean = true,
-    public cantidadMinimaPedido: number = 1
+    public cantidadMinimaPedido: number = 1,
   ) {
     this.id = lastId++
   }
@@ -32,7 +33,10 @@ export class Producto {
     if (this.valoraciones.length === 0) {
       return undefined
     }
-    const suma = this.valoraciones.reduce((acumulador, valoracion) => acumulador + valoracion.calificacion, 0)
+    const suma = this.valoraciones.reduce(
+      (acumulador, valoracion) => acumulador + valoracion.calificacion,
+      0,
+    )
     return suma / this.valoraciones.length
   }
 
@@ -46,6 +50,11 @@ export class Producto {
 }
 
 export class Valoracion {
-  constructor(public fecha: Date, public comentario: string, public calificacion: number, public usuario: string) {
-  }
+  // biome-ignore lint/complexity/useMaxParams: El constructor conserva los atributos de la valoración en el dominio.
+  constructor(
+    public fecha: Date,
+    public comentario: string,
+    public calificacion: number,
+    public usuario: string,
+  ) {}
 }

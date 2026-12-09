@@ -1,8 +1,18 @@
 export const formatearNumero = (numero: number): string =>
-  formatearInterno(numero, { style: 'decimal', currency: 'ARS', minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  formatearInterno(numero, {
+    style: 'decimal',
+    currency: 'ARS',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })
 
 export const formatearDinero = (numero: number): string =>
-  formatearInterno(numero, { style: 'currency', currency: 'ARS', minimumFractionDigits: 2, maximumFractionDigits: 2 })
+  formatearInterno(numero, {
+    style: 'currency',
+    currency: 'ARS',
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })
 
 const formatearInterno = (numero: number, opciones: Intl.NumberFormatOptions): string =>
   numero.toLocaleString('es-AR', opciones)

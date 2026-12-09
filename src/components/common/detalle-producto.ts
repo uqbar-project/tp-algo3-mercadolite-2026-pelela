@@ -1,10 +1,10 @@
 import { router } from 'pelelajs'
-import { Producto, Valoracion } from '../../domain/producto'
+import type { Producto, Valoracion } from '../../domain/producto'
 import { productoRepository } from '../../repository/producto-repository'
 import { formatearDinero, formatearNumero } from '../helpers'
 
 export class DetalleProducto {
-  producto!: Producto
+  producto?: Producto
   imagen!: string
   cantidad = 0
 
@@ -20,12 +20,14 @@ export class DetalleProducto {
   }
 
   get imagenes() {
-    return this.producto?.imagenes ?? []
+    if (!this.producto) return []
+    return this.producto.imagenes
   }
 
   get descuento(): string {
-    const descuento = this.producto?.descuentoPorcentaje ?? 0
-    return (descuento > 0) ? `${descuento * (-1)}%` : ''
+    if (!this.producto) return ''
+    const descuento = this.producto.descuentoPorcentaje
+    return descuento > 0 ? `${descuento * -1}%` : ''
   }
 
   get precioNormal(): string {
@@ -56,7 +58,8 @@ export class DetalleProducto {
   }
 
   get descripcionProducto(): string {
-    return this.producto?.descripcion ?? ''
+    if (!this.producto) return ''
+    return this.producto.descripcion
   }
 
   get pedidoMinimo(): string {
@@ -68,7 +71,8 @@ export class DetalleProducto {
   }
 
   get promedioValoraciones() {
-    return this.producto?.promedioValoraciones ? formatearNumero(this.producto.promedioValoraciones) : 'Sin valoraciones'
+    const promedio = this.producto?.promedioValoraciones
+    return promedio === undefined ? 'Sin valoraciones' : formatearNumero(promedio)
   }
 
   seleccionarImagen({ image }: { image: string }) {
