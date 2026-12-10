@@ -1,2 +1,1 @@
-export class Logo {
-}
+export class Logo {}
