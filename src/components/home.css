@@ -5,8 +5,8 @@
   align-items: start;
   align-content: start;
   padding: 1rem;
-  width: calc(100vw - 4rem);
-  border: solid 1px var(--border-color);
+  max-width: 1080px;
+  margin: 0 auto;
 }
 
 .home-busqueda {
