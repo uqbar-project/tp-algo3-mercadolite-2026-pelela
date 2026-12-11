@@ -9,12 +9,61 @@
   margin: 0 auto;
 }
 
+.header {
+  border: 1px solid var(--border-color);
+}
+
+.buscador {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0 auto; /* Lo centra en el medio y empuja Mis Pedidos a la derecha */
+  width: 100%;
+  max-width: 480px;
+  padding: 0.55rem 1rem;
+  background: var(--bg-color);
+  border: 1px solid #e2e8f0; /* slate-200 */
+  border-radius: 12px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.buscador:focus-within {
+  border-color: #4540db;
+  box-shadow: 0 0 0 3px #eef2ff;
+}
+
+.buscador-icono {
+  width: 16px;
+  height: 16px;
+  color: #94a3b8; /* slate-400 */
+  flex-shrink: 0;
+}
+
+.buscador-input {
+  margin: 0;
+  height: 1rem;
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 0.9rem;
+  color: var(--color-texto-fuerte);
+  background-color: transparent;
+}
+
+.buscador-input::placeholder {
+  color: var(--text-soft);
+}
+
 .home-busqueda {
   display: flex;
   flex-direction: row;
   align-items: center;
   gap: 1rem;
   width: 100%;
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem;
 }
 
 .home-cantidad-productos {
@@ -39,13 +88,15 @@
   grid-template-columns: repeat(4, 1fr);
   padding: 1rem;
   width: 100%;
-  border-radius: var(--radius-md);
+  border-left: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
 }
 
 .home-item-producto {
   background-color: var(--card-bg);
   border-radius: var(--radius-md);
   padding: 0;
-  border: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
   overflow: hidden;
 }

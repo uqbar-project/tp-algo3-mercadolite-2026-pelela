@@ -43,6 +43,7 @@ function conValoracionesAleatorias(producto: Producto, cantidad: number): Produc
 export type CriterioOrdenamientoProductos = 'precio' | 'nombre'
 
 export type BusquedaProductos = {
+  texto: string
   categoria: string
   ordenamiento?: CriterioOrdenamientoProductos
 }
@@ -186,9 +187,18 @@ class ProductoRepository {
     ]
   }
 
-  async getProductos({ categoria, ordenamiento }: BusquedaProductos): Promise<Producto[]> {
+  async getProductos({
+    texto = '',
+    categoria,
+    ordenamiento,
+  }: BusquedaProductos): Promise<Producto[]> {
+    console.info('texto', texto)
     return this.productos
-      .filter((producto) => categoria === 'Todas' || producto.categoria === categoria)
+      .filter(
+        (producto) =>
+          (categoria === 'Todas' || producto.categoria === categoria) &&
+          (texto === '' || producto.nombre.toLowerCase().includes(texto.toLowerCase())),
+      )
       .sort((a, b) => {
         if (ordenamiento === 'precio') {
           return a.precio - b.precio

@@ -1,3 +1,22 @@
+.header {
+  color: var(--primary-color);
+  padding: 1rem 2rem;
+  box-sizing: border-box;
+}
+
+.header-detalle-producto {
+  max-width: 1080px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  box-sizing: border-box;
+}
+
+.icono-volver {
+  height: auto;
+  width: 20px;
+}
+
 .detalle-producto-contenedor {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
