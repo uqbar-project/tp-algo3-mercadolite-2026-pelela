@@ -8,6 +8,7 @@ import {
 export class Home {
   categorias: string[] = [todasLasCategorias]
   categoria: string = todasLasCategorias
+  textoBusqueda = ''
 
   ordenamiento: CriterioOrdenamientoProductos = 'precio'
 
@@ -25,6 +26,7 @@ export class Home {
 
   async filtrarProductos() {
     this.productos = await productoRepository.getProductos({
+      texto: this.textoBusqueda,
       categoria: this.categoria,
       ordenamiento: this.ordenamiento,
     })

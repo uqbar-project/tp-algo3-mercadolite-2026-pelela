@@ -1,7 +1,7 @@
 import { router } from 'pelelajs'
-import type { Producto, Valoracion } from '../../domain/producto'
-import { productoRepository } from '../../repository/producto-repository'
-import { formatearDinero, formatearNumero } from '../helpers'
+import type { Producto, Valoracion } from '../domain/producto'
+import { productoRepository } from '../repository/producto-repository'
+import { formatearDinero, formatearNumero } from './helpers'
 
 export class DetalleProducto {
   producto?: Producto

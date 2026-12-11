@@ -111,3 +111,56 @@ pelela {
   background-color: var(--card-bg);
   border-radius: var(--radius-md);
 }
+
+/* se repite en el header */
+.header {
+  background-color: var(--card-bg);
+  width: 100%;
+  max-width: 1080px;
+  padding: 1rem 1rem;
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  border: 1px solid var(--border-color);
+}
+
+.header .logo {
+  width: 32px;
+  height: 32px;
+  font-size: 1rem;
+  border-radius: 8px;
+}
+
+.marca {
+  font-size: 1rem;
+  font-weight: bold;
+  margin: 0 0.5rem;
+}
+
+.mis-pedidos, .btn-volver {
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.mis-pedidos:hover {
+  color: var(--primary-color);
+}
+
+.mis-pedidos:hover::after {
+  transform: scaleX(1);
+}
+
+.mis-pedidos {
+  color: var(--color-texto-fuerte);
+}
+
+.btn-volver {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  color: var(--primary-color);
+}

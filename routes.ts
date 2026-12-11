@@ -1,6 +1,6 @@
 import type { RouteDefinition } from 'pelelajs'
 import { Base } from './src/components/base'
-import { DetalleProducto } from './src/components/common/detalle-producto'
+import { DetalleProducto } from './src/components/detalle-producto'
 import { Home } from './src/components/home'
 import { Login } from './src/components/login'
 
