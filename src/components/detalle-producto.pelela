@@ -54,7 +54,7 @@
         </div>
         <span class="detalle-producto-minimo" bind-content="pedidoMinimo"></span>
       </div>
-      <button class="detalle-producto-boton-pedido">Hacer pedido</button>
+      <button class="detalle-producto-boton-pedido" click="hacerPedido">Hacer pedido</button>
     </div>
   </div>
   <div class="detalle-producto-resenias">

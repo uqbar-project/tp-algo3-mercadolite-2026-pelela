@@ -1,7 +1,7 @@
 :root {
   /* Brand Colors */
   --primary-color: #4540DB;
-  --primary-hover: #8e24aa;
+  --primary-hover: #3730a3;
   --accent-color: #F59E0B;
 
   /* Semantic Status Colors */
@@ -22,10 +22,19 @@
   --bg-color-badge: #eef2ff;
   --text-color: #212529;
   --text-muted: #6c757d;
+  --text-soft-2: #64748b;
   --text-soft: #94a3b8;
   --border-color: #dee2e6;
   --text-light-color: #ffffff;
+  --secondary-bg-color: #f8fafc;
+  --secondary-bg-color-hover: #f8fafc;
+  --secondary-border-color: #e2e8f0;
+  --secondary-color: #64748b;
   
+  --bg-color-danger: #f5b3b9;
+  --text-color-danger: #4a090f;
+  --border-color-danger: #be4955;
+
   /* Design Tokens */
   --card-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
   --radius-xl: 16px;
@@ -85,6 +94,12 @@ button {
   font-weight: 600;
   font-size: 1.1rem;
   transition: background-color var(--transition);
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+  box-shadow: 0 10px 22px -4px rgba(69, 64, 219, 0.45);
+  transform: translateY(-1px);
 }
 
 #app,
@@ -163,4 +178,17 @@ pelela {
   flex-direction: row;
   align-items: center;
   color: var(--primary-color);
+}
+
+.secondary {
+  background-color: var(--secondary-bg-color);
+  color: var(--secondary-color);
+  border: 1px solid var(--secondary-border-color);
+  box-shadow: none;
+}
+
+.secondary:hover {
+  background-color: #f8fafc;
+  color: var(--color-texto-fuerte);
+  box-shadow: 0 10px 22px -4px var(--text-soft);
 }

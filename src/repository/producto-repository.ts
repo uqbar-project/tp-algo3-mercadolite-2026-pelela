@@ -51,7 +51,7 @@ export type BusquedaProductos = {
 export const todasLasCategorias = 'Todas'
 
 class ProductoRepository {
-  private productos: Producto[] = []
+  productos: Producto[] = []
 
   constructor() {
     this.productos = [
@@ -192,7 +192,6 @@ class ProductoRepository {
     categoria,
     ordenamiento,
   }: BusquedaProductos): Promise<Producto[]> {
-    console.info('texto', texto)
     return this.productos
       .filter(
         (producto) =>

@@ -1,0 +1,55 @@
+<pelela view-model="HacerPedido">
+  <div class="contenedor">
+    <div class="pedido-producto">
+      <img bind-src="producto.imagen" class="producto-imagen">
+      <div class="descripcion">
+        <span bind-content="producto.nombre" class="titulo"></span>
+        <span bind-content="detallePrecio" class="detalle"></span>
+      </div>
+      <div class="total">
+        <span class="total">Total</span>
+        <span bind-content="totalPedido" class="total-pedido"></span>
+      </div>
+    </div>
+    <div class="form">
+      <div class="form-titulo">Datos de entrega</div>
+      <div class="campo">
+        <label for="nombre">Nombre y apellido</label>
+        <input id="nombre" type="text" bind-value="pedido.nombre" placeholder="Ej. Julieta Fernández" bind-class="nombreClass">
+        <validador const-atributo="nombre" prop-element="pedido"></validador>
+      </div>
+      <div class="campo">
+        <label for="email">Email</label>
+        <input id="email" type="text" bind-value="pedido.email" placeholder="Ej. julieta.fernandez@correo.com">
+        <validador const-atributo="email" prop-element="pedido"></validador>
+      </div>
+      <div class="campo-2">
+        <div class="campo">
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" type="text" bind-value="pedido.telefono" placeholder="11 2345-6789">
+          <validador const-atributo="telefono" prop-element="pedido"></validador>
+        </div>
+        <div class="campo">
+          <label for="localidad">Localidad</label>
+          <input id="localidad" type="text" bind-value="pedido.localidad" placeholder="Ej. Palermo, CABA">
+          <validador const-atributo="localidad" prop-element="pedido"></validador>
+        </div>
+      </div>
+      <div class="campo">
+        <label for="direccion">Dirección</label>
+        <input id="email" type="text" bind-value="pedido.direccion" placeholder="Calle y número" bind-class="direccionClass">
+        <validador const-atributo="direccion" prop-element="pedido"></validador>
+      </div>
+      <div class="campo">
+        <label for="direccion">Método de entrega</label>
+        <select bind-value="metodoEntregaSeleccionado">
+          <option for-each="metodoEntrega of metodosEntrega" bind-content="metodoEntrega.descripcion"></option>
+        </select>
+      </div>
+    </div>
+    <div class="botonera">
+      <button class="secondary" click="volver">Cancelar</button>
+      <button class="primary" click="confirmarPedido">Confirmar pedido</button>
+    </div>
+  </div>
+</pelela>

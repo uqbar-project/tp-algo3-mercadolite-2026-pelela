@@ -1,0 +1,20 @@
+<component view-model="HeaderBusqueda">
+  <div class="header">
+    <logo></logo>
+    <span class="marca">MercadoLite</span>
+    <div class="buscador">
+      <svg class="buscador-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8"></circle>
+        <path d="m21 21-4.3-4.3"></path>
+      </svg>
+      <input
+        type="text"
+        class="buscador-input"
+        placeholder="Buscar productos"
+        bind-value="texto"
+        enter="buscarProductos"
+      />
+    </div>
+    <a href="/mis-pedidos" class="mis-pedidos">Mis Pedidos</a>
+  </div>
+</component>

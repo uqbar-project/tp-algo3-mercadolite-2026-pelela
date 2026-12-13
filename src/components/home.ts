@@ -24,6 +24,12 @@ export class Home {
     await this.filtrarProductos()
   }
 
+  // Devuelve la función ya bindeada a este Home: si se pasa el método
+  // filtrarProductos por prop, el hijo lo invoca con su propio `this`.
+  get buscar() {
+    return () => this.filtrarProductos()
+  }
+
   async filtrarProductos() {
     this.productos = await productoRepository.getProductos({
       texto: this.textoBusqueda,

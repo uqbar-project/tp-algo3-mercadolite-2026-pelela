@@ -47,6 +47,10 @@ export class Producto {
   get precioNormal(): number {
     return this.precio / (1 - this.descuentoPorcentaje / 100)
   }
+
+  get imagen(): string {
+    return this.imagenes[0]
+  }
 }
 
 export class Valoracion {

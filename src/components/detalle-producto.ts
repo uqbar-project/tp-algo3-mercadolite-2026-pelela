@@ -1,6 +1,7 @@
 import { router } from 'pelelajs'
 import type { Producto, Valoracion } from '../domain/producto'
 import { productoRepository } from '../repository/producto-repository'
+import { usuarioService } from '../services/usuario-service'
 import { formatearDinero, formatearNumero } from './helpers'
 
 export class DetalleProducto {
@@ -85,5 +86,10 @@ export class DetalleProducto {
 
   subirCantidad() {
     this.cantidad++
+  }
+
+  hacerPedido() {
+    usuarioService.pedir(this.cantidad, this.producto!)
+    router.navigateTo('/pedido')
   }
 }

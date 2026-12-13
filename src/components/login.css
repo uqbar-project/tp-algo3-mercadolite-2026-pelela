@@ -39,3 +39,7 @@
   text-align: center;
   margin: 20px 0 12px;
 }
+
+.login-input {
+  font-size: 0.9rem;
+}

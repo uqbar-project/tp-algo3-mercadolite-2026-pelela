@@ -1,0 +1,121 @@
+.contenedor {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  gap: 1rem;
+  display: grid;
+  margin-top: 1rem;
+}
+
+.pedido-producto, .form {
+  background-color: var(--card-bg);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border-color);
+}
+
+.pedido-producto {
+  display: grid;
+  grid-template-columns: 1fr 4fr 1fr;
+  padding: 1rem;
+}
+
+.producto-imagen {
+  height: 6rem;
+  width: auto;
+  padding: 1rem;
+  background-color: var(--bg-color);
+  border-radius: var(--radius-xl);
+}
+
+.descripcion {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+
+.titulo {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.detalle {
+  font-size: 0.9rem;
+  color: var(--text-soft-2);
+}
+
+.total {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.total {
+  color: var(--text-soft-2);
+  font-weight: 400;
+  font-size: 0.875rem;
+  text-align: right;
+
+}
+
+.total-pedido {
+  color: var(--accent-color);
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+}
+
+.form-titulo {
+  font-weight: 800;
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  margin: 0.5rem 0;
+}
+
+.campo label {
+  font-weight: bold;
+  font-size: 0.8rem;
+}
+
+.campo input {
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+}
+
+.campo-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.botonera {
+  display: flex;
+  flex-direction: row;
+  justify-self: end;
+  align-items: center;
+  gap: 0.75rem;
+  width: fit-content
+}
+
+.botonera button {
+  border-radius: var(--radius-xl);
+  padding: 1rem 1.35rem;
+  width: auto;
+  white-space: nowrap;
+  height: auto;
+  font-size: 1rem;
+}
+
+.field-error {
+  border: 1px solid var(--border-color-danger);
+}
