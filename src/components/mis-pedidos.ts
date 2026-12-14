@@ -1,15 +1,12 @@
+import { router } from 'pelelajs'
 import type { Pedido } from '../domain/pedido'
 import { productoRepository } from '../repository/producto-repository'
-import { usuarioService } from '../services/usuario-service'
 
 export class MisPedidos {
   textoBusqueda = ''
   pedidos: Pedido[] = []
 
   async initialize() {
-    const pedido = usuarioService.pedir(1, productoRepository.productos[1])
-    usuarioService.confirmarPedido(pedido)
-    pedido.estado = 'Pendiente'
     await this.filtrarMisProductos()
   }
 
@@ -19,11 +16,24 @@ export class MisPedidos {
     })
   }
 
+  get hayPedidos() {
+    console.info('xx', this.pedidos.length)
+    return this.pedidos.length > 0
+  }
+
+  get noHayPedidos() {
+    return !this.hayPedidos
+  }
+
   get cantidadPedidos() {
     return `${this.pedidos.length} pedidos`
   }
 
   get buscar() {
     return () => this.filtrarMisProductos()
+  }
+
+  explorarCatalogo() {
+    router.navigateTo('/home')
   }
 }

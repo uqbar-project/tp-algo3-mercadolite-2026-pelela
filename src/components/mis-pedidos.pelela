@@ -1,7 +1,7 @@
 <pelela view-model="MisPedidos">
   <div class="mis-pedidos-contenedor">
     <header-busqueda prop-buscar="buscar" link-texto="textoBusqueda"></header-busqueda>
-    <div class="mis-pedidos-body">
+    <div class="mis-pedidos-body" if="hayPedidos">
       <div class="titulo">
         <h1>Mis pedidos</h1>
         <span bind-content="cantidadPedidos"></span>
@@ -11,6 +11,11 @@
           <pedido-card prop-pedido="pedido"></pedido-card>
         </div>
       </div>
+    </div>
+    <div class="sin-pedidos" if="noHayPedidos">
+      <h1>Todavía no hiciste ningún pedido</h1>
+      <span class="explorar">Explorá el catálogo y encontrá productos para tu primer pedido.</span>
+      <button click="explorarCatalogo">Explorar catálogo</button>
     </div>
   </div>
 </pelela>

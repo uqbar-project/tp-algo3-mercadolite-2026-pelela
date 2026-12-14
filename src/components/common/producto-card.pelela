@@ -1,6 +1,6 @@
 <component view-model="ProductoCard">
   <div class="producto-card-imagen-contenedor">
-    <img class="producto-card-imagen" bind-src="imagen">
+    <img class="producto-card-imagen" bind-src="producto.imagen">
     <span bind-content="producto.categoria" class="producto-card-categoria categoria-etiqueta"></span>
   </div>
   <div class="producto-card-contenido" click="verDetalle">
