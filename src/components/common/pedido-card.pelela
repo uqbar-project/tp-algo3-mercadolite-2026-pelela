@@ -1,0 +1,18 @@
+<pelela view-model="PedidoCard">
+  <div class="card-principal">
+    <img class="pedido-imagen" bind-src="pedido.producto.imagen">
+    <div class="card-pedido-descripcion">
+      <div class="pedido-id" bind-content="pedido.identificador"></div>
+      <div class="pedido-titulo" bind-content="pedido.producto.nombre"></div>
+      <div class="pedido-detalle" bind-content="pedido.detalle"></div>
+    </div>
+    <div class="card-total">
+      <div class="badge" bind-content="pedido.estado" bind-class="pedido.estado"></div>
+      <span class="pedido-total" bind-content="totalPedido"></span>
+    </div>
+    <div class="card-botonera">
+      <button class="primary">Ver detalle</button>
+      <button class="secondary cancelar" click="cancelar">Cancelar</button>
+    </div>
+  </div>
+</pelela>

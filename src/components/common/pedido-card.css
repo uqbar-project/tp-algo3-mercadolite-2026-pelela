@@ -1,0 +1,106 @@
+.card-principal {
+  display: grid;
+  grid-template-columns: 1fr 5fr 2fr 2fr;
+  background-color: var(--form-bg-color);
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  margin: 1rem 0;
+  gap: 1.2rem;
+}
+
+.pedido-imagen {
+  height: 80px;
+  width: auto;
+  padding: 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-color);
+}
+
+.card-pedido-descripcion, .card-total, .card-botonera {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.pedido-id {
+  color: var(--text-soft);
+  font-size: 0.9rem;
+  font-family: monospace;
+  font-weight: 300;
+}
+
+.pedido-titulo {
+  font-weight: 700;
+  color: var(--text-color);
+  font-size: 1.2rem;
+}
+
+.pedido-detalle {
+  font-size: 0.875rem;
+  color: var(--secondary-color);
+  font-weight: 500;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  height: fit-content;
+  padding: 0.25rem 0.7rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;   /* 12px: esto es lo que achica la píldora a tamaño real */
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  width: auto;
+  border-radius: var(--radius-xl);
+}
+
+.Confirmado {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.Pendiente {
+  background-color: #fef3c7;
+  color: #b45309;
+}
+
+.Cancelado {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.card-total {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  gap: 0.25rem;
+}
+
+.pedido-total {
+  font-size: 1.2rem;
+  color: var(--accent-color);
+}
+
+.card-botonera {
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.card-botonera button {
+  font-size: 0.9rem;
+  border-radius: var(--radius-md);
+}
+
+.cancelar {
+  color: red;
+  background-color: var(--card-bg);
+  border: 0;
+}
+
+.cancelar:hover {
+  background-color: var(--bg-color-alt);
+}

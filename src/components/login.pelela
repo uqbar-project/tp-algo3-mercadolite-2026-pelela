@@ -5,7 +5,7 @@
     <span class="login-subtitulo">Ingresá tu nombre para empezar a comprar.</span>
     <div class="login-campo">
       <span class="login-etiqueta">Decinos tu nombre</span>
-      <input type="text" placeholder="Ej. Julieta Fernández" bind-value="usuario" class="login-input"/>
+      <input type="text" placeholder="Ej. Julieta Fernández" bind-value="usuario" class="login-input" enter="ingresar"/>
       <button type="submit" click="ingresar">Ingresar</button>
     </div>
   </div>

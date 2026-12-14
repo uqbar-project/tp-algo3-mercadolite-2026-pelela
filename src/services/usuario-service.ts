@@ -3,7 +3,7 @@ import type { Producto } from '../domain/producto'
 
 class UsuarioService {
   usuario: string = ''
-  pedido!: Pedido
+  pedido: Pedido | undefined = undefined
   pedidos: Pedido[] = []
 
   login(usuario: string) {
@@ -14,11 +14,13 @@ class UsuarioService {
     this.usuario = ''
   }
 
-  pedir(cantidad: number, producto: Producto) {
+  pedir(cantidad: number, producto: Producto): Pedido {
     this.pedido = new Pedido(cantidad, producto)
+    return this.pedido
   }
 
   confirmarPedido(pedido: Pedido) {
+    pedido.confirmar()
     this.pedidos.push(pedido)
   }
 }

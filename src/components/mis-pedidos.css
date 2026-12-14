@@ -1,1 +1,34 @@
-/* Styles for MisPedidos component */
+.mis-pedidos-contenedor {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: start;
+  align-content: start;
+  padding: 1rem;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.mis-pedidos-body {
+  margin: 2rem 10rem;
+}
+
+.titulo {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.65rem;
+}
+
+.titulo h1 {
+  margin: 0;
+  color: var(--color-texto-fuerte);
+  font-size: 1.75rem;
+  font-weight: 800;
+}
+
+.titulo span {
+  color: var(--secondary-color);
+  font-size: 0.95rem;
+  font-weight: 400;
+}

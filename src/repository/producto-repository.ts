@@ -1,4 +1,6 @@
+import type { Pedido } from '../domain/pedido'
 import { Producto, Valoracion } from '../domain/producto'
+import { usuarioService } from '../services/usuario-service'
 
 const nombresInventados = [
   'Luna Maren',
@@ -206,6 +208,14 @@ class ProductoRepository {
         }
         return 0
       })
+  }
+
+  async getMisPedidos({ texto }: { texto: string }): Promise<Pedido[]> {
+    console.info(usuarioService.pedidos)
+    return usuarioService.pedidos.filter(
+      (pedido) =>
+        (texto || '') === '' || pedido.producto.nombre.toLowerCase().includes(texto.toLowerCase()),
+    )
   }
 
   async getProducto(id: number): Promise<Producto> {

@@ -1,4 +1,16 @@
 <pelela view-model="MisPedidos">
-  <h1>MisPedidos Component</h1>
-  <!-- Add your template here -->
+  <div class="mis-pedidos-contenedor">
+    <header-busqueda prop-buscar="buscar" link-texto="textoBusqueda"></header-busqueda>
+    <div class="mis-pedidos-body">
+      <div class="titulo">
+        <h1>Mis pedidos</h1>
+        <span bind-content="cantidadPedidos"></span>
+      </div>
+      <div class="mis-pedidos">
+        <div for-each="pedido of pedidos">
+          <pedido-card prop-pedido="pedido"></pedido-card>
+        </div>
+      </div>
+    </div>
+  </div>
 </pelela>
