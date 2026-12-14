@@ -25,4 +25,4 @@ pnpm dev
 
 ## 🔔 Demo
 
-![demo](./video/demo-tp.gif)
+![demo](./video/demo-tp-2.gif)
