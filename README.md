@@ -1,6 +1,7 @@
 # 🪴 TP Mercadolite 2026
 
-¡Bienvenido a tu nuevo proyecto generado con Pelela CLI! Este esqueleto básico está listo para que empieces a programar, e incluye configuraciones modernas (linter con biome, TypeScript) y routing por defecto.
+- [Link al enunciado de maquetado](https://docs.google.com/document/d/12sMadFKU9NkxyE3aR1CC8YF6WBvQPWcIGykCeBm-bSs/edit?usp=sharing)
+- [Link al enunciado de Pelela](https://docs.google.com/document/d/1dGWeJ6XEJGZ9xDCNIkDLswoye5wBGW5IZP0zC2kIIUA/edit?tab=t.0#heading=h.cwt8ykvvsbpg)
 
 ## 🚀 Cómo ejecutarlo
 
